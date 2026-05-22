@@ -1,0 +1,14 @@
+version: '3.8'
+services:
+  backend:
+    image: tienda-backend
+    container_name: tienda-backend
+    ports:
+      - "3000:3000"
+    environment:
+      - DB_HOST=${DB_HOST}
+      - DB_PORT=5432
+      - DB_NAME=tienda
+      - DB_USER=admin
+      - DB_PASSWORD=admin123
+    restart: unless-stopped
